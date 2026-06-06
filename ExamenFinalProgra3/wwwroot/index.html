@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>LogiTrack</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1>LogiTrack - Sistema de Paquetes</h1>
+
+    <div class="container">
+
+        <!-- CLIENTES -->
+        <section>
+            <h2>Clientes</h2>
+
+            <input id="clienteNombre" placeholder="Nombre">
+            <input id="clienteDireccion" placeholder="Dirección">
+            <button onclick="crearCliente()">Crear Cliente</button>
+
+            <div id="clientes"></div>
+        </section>
+
+        <!-- CREAR PAQUETE -->
+        <section>
+            <h2>Crear Paquete</h2>
+
+            <input id="descripcion" placeholder="Descripción">
+            <input id="peso" placeholder="Peso">
+            <input id="clienteId" placeholder="Cliente ID">
+
+            <button onclick="crearSync()">Crear Sync</button>
+            <button onclick="crearAsync()">Crear Async</button>
+        </section>
+
+        <!-- PAQUETES -->
+        <section>
+            <h2>📦 Paquetes</h2>
+
+            <button onclick="loadPaquetes(1)">🔄 Recargar</button>
+
+            <table id="tablaPaquetes">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Descripción</th>
+                        <th>Peso</th>
+                        <th>Cliente</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div>
+                <button onclick="prevPage()">⬅ Anterior</button>
+                <span id="paginaActual">1</span>
+                <button onclick="nextPage()">Siguiente ➡</button>
+            </div>
+
+            <!-- MODAL -->
+            <div id="modal">
+                <h3>Editar Paquete</h3>
+
+                <input type="hidden" id="editId">
+                <input id="editDescripcion" placeholder="Descripción">
+                <input id="editPeso" placeholder="Peso">
+                <input id="editClienteId" placeholder="Cliente ID">
+
+                <select id="editEstado">
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="En tránsito">En tránsito</option>
+                    <option value="Entregado">Entregado</option>
+                </select>
+
+                <button onclick="guardarEdicion()">💾 Guardar</button>
+                <button onclick="cerrarModal()">❌ Cerrar</button>
+            </div>
+        </section>
+
+        <!-- REPORTES -->
+        <section>
+            <h2>Reportes</h2>
+
+            <button onclick="cargarReportes()">Cargar Reportes</button>
+
+            <div id="reportes"></div>
+        </section>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

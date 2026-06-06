@@ -1,0 +1,63 @@
+# ======================
+# ASP.NET Core
+# ======================
+bin/
+obj/
+wwwroot/lib/
+*.user
+*.suo
+*.cache
+*.db
+*.db-shm
+*.db-wal
+appsettings.Development.json
+
+# ======================
+# Visual Studio / VS Code
+# ======================
+.vs/
+.vscode/
+*.log
+
+# ======================
+# .NET
+# ======================
+*.dll
+*.exe
+*.pdb
+*.runtimeconfig.json
+
+# ======================
+# Docker
+# ======================
+**/docker-compose.override.yml
+**/.dockerignore
+
+# ======================
+# Node (si usas frontend o K6 scripts)
+# ======================
+node_modules/
+
+# ======================
+# K6 (testing load)
+# ======================
+*.results
+k6-results/
+
+# ======================
+# Secrets / Config sensible
+# ======================
+.env
+*.secret.json
+
+# ======================
+# RabbitMQ / logs locales
+# ======================
+rabbitmq_data/
+*.mnesia
+
+# ======================
+# OS files
+# ======================
+.DS_Store
+Thumbs.db
